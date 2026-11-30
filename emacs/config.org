@@ -26,8 +26,8 @@
 
   #+begin_src emacs-lisp
     ;; remove title bar for a cleaner look
-    (add-to-list 'default-frame-alist '(undecorated-round . t))
-    (add-to-list 'default-frame-alist '(undecorated . t))
+    ;; (add-to-list 'default-frame-alist '(undecorated-round . t))
+    ;; (add-to-list 'default-frame-alist '(undecorated . t))
   #+end_src
 
   When loaded from sytemctl, environment variables aren't loaded in (such as
@@ -39,7 +39,7 @@
       (when (daemonp)
         (exec-path-from-shell-initialize)))
   #+end_src
-
+  
   #+begin_src elisp
     (global-display-line-numbers-mode 1)
 
@@ -765,10 +765,11 @@
     #+begin_src emacs-lisp
       (use-package multiple-cursors
         :ensure t
-        :config
-        (global-set-key (kbd "M-n") 'mc/mark-next-like-this)
-        (global-set-key (kbd "M-p") 'mc/unmark-next-like-this)
-      )
+        :demand t
+        :config (progn
+                  (global-set-key (kbd "M-n") 'mc/mark-next-like-this)
+                  (global-set-key (kbd "M-p") 'mc/unmark-next-like-this))
+        )
     #+end_src
 
 ** Global/General/Miscellaneous
@@ -977,4 +978,34 @@ Eamcs 29+ comes with native smooth scrolling, the following code enables it.
 
     (keymap-global-set "C-c n" 'es/insert-title)
   #+end_src
- 
+** AI
+   #+begin_src emacs-lisp
+     (use-package gptel
+       :ensure t
+       :config
+       (setf gptel-model 'qwen3.5:9b
+             gptel-backend (gptel-make-ollama "Ollama"
+                             :host "localhost:11434"
+                             :stream t
+                             :models '(qwen3.5:9b
+                                       gemma4:e4b))))
+
+     ;; AGENT TODO setup gptel source with correct syntax.  The repo url is:
+     ;; 
+     (use-package gptel-autocomplete
+       :ensure (:host github :repo "JDNdeveloper/gptel-autocomplete")
+       :after gptel
+       :config
+       ;; Optionally enable autocomplete if supported:
+       (setf gptel-autocomplete-enabled t)
+       (setf gptel-autocomplete-temperature 0.1
+             gptel-autocomplete-idle-delay 0)
+
+       ;; Example: use C-e to accept completion only when overlay is visible.
+       (keymap-set gptel-autocomplete-completion-map "C-e" #'gptel-accept-completion)
+
+       ;; Optional: accept one word at a time.
+       (keymap-set gptel-autocomplete-completion-map "M-f" #'gptel-accept-word)
+       (keymap-set gptel-autocomplete-completion-map "TAB" #'gptel-accept-word)       
+       )
+   #+end_src
