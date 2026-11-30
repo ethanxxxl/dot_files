@@ -34,7 +34,7 @@
   PATH).  This package fixes this.
   #+begin_src emacs-lisp
     (use-package exec-path-from-shell
-      :ensure t
+      :ensure (:host github :repo "purcell/exec-path-from-shell" :wait t)
       :config
       (when (daemonp)
         (exec-path-from-shell-initialize)))
@@ -139,7 +139,9 @@
 *** zig mode
     #+begin_src elisp
        (use-package zig-mode
-         :ensure t)
+         :ensure t
+         :config
+         (setq lsp-zig-server-version "0.17.0"))
     #+end_src
 
     The Zig compiler doesn't play nice with the ~compilation-mode~ output buffer,
