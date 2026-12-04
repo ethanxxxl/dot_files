@@ -39,7 +39,16 @@
       (when (daemonp)
         (exec-path-from-shell-initialize)))
   #+end_src
-  
+
+  Save custom variables here instead of in the init file.  ~custom-variables~ is
+  not saved in the repo (for now)
+  #+begin_src emacs-lisp
+    (let ((f (expand-file-name "custom-variables.el" user-emacs-directory)))
+      (setf custom-file f)
+      (when (file-exists-p f)
+        (load f)))
+  #+end_src
+
   #+begin_src elisp
     (global-display-line-numbers-mode 1)
 
@@ -54,6 +63,8 @@
     (tool-bar-mode -1)
     (fringe-mode 0)
     (window-divider-mode t)
+
+    (global-auto-revert-mode)
 
     (global-display-fill-column-indicator-mode t)
     (set-fill-column 80)
