@@ -740,7 +740,20 @@
               lsp-headerline-breadcrumb-icons-enable t
               lsp-on-type-formatting nil))
 
-      ;; optionally
+      ;; if you are helm user
+      ;;(use-package helm-lsp :commands helm-lsp-workspace-symbol)
+      ;; if you are ivy user
+      ;;(use-package lsp-ivy :commands lsp-ivy-workspace-symbol)
+      (use-package lsp-treemacs :ensure t :commands lsp-treemacs-errors-list)
+
+      ;; optionally if you want to use debugger
+      ;;(use-package dap-mode)
+      ;; (use-package dap-LANGUAGE) ;; to load the dap adapter for your language
+      (use-package dap-mode :ensure t)
+     #+end_src
+
+    lsp ui mode configuration.
+    #+begin_src emacs-lisp
       (use-package lsp-ui
         :ensure t
         :commands lsp-ui-mode
@@ -756,17 +769,11 @@
               lsp-ui-doc-glance t
               ))
 
-      ;; if you are helm user
-      ;;(use-package helm-lsp :commands helm-lsp-workspace-symbol)
-      ;; if you are ivy user
-      ;;(use-package lsp-ivy :commands lsp-ivy-workspace-symbol)
-      (use-package lsp-treemacs :ensure t :commands lsp-treemacs-errors-list)
+      (defun es/lsp-ui-doc-fix (frame window)
+)
 
-      ;; optionally if you want to use debugger
-      ;;(use-package dap-mode)
-      ;; (use-package dap-LANGUAGE) ;; to load the dap adapter for your language
-      (use-package dap-mode :ensure t)
-     #+end_src
+      (add-hook 'lsp-ui-doc-frame-hook 'es/lsp-ui-doc-fix)
+    #+end_src
 
      you need lsp-docker mode if your dev environment is in a docker container.
      #+begin_src emacs-lisp
