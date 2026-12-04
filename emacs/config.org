@@ -695,7 +695,7 @@
       (use-package trust-manager
         :ensure t
         :demand t
-        :hook ((after-init . trust-manager-mode)))
+        :config (trust-manager-mode 1))
     #+end_src
     
 *** lsp-mode
@@ -726,11 +726,11 @@
                ;; if you want which-key integration
                (lsp-mode . lsp-enable-which-key-integration))
         :commands lsp
-        :init (require 'markdown-mode)
-        :config
+        :init
         ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
         (setq lsp-keymap-prefix "C-c l")
         
+        :config
         ;; personal LSP preferences.
         (setq gc-cons-threshold 160000000
               read-process-output-max (* 1024 1024)  ;; 1mb
@@ -766,13 +766,13 @@
               lsp-ui-sideline-show-diagnostics nil
               lsp-ui-doc-enable t
               lsp-ui-doc-use-webkit nil
-              lsp-ui-doc-glance t
-              ))
+              lsp-ui-doc-glance t)
 
-      (defun es/lsp-ui-doc-fix (frame window)
-)
-
-      (add-hook 'lsp-ui-doc-frame-hook 'es/lsp-ui-doc-fix)
+        :config
+        ;; HACK to get lsp-ui-doc to render markdown correctly!
+        (setf lsp-language-id-configuration
+              (cl-remove 'lsp--render-markdown lsp-language-id-configuration :key 'car))
+        )
     #+end_src
 
      you need lsp-docker mode if your dev environment is in a docker container.
